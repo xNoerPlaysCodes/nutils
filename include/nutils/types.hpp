@@ -9,9 +9,9 @@
 template<typename T>
 requires std::is_integral_v<T>
 struct integer {
-private:
+public:
     T value;
-    
+ 
 public:
     template<size_t Width>
     constexpr auto as() const noexcept {
@@ -25,6 +25,10 @@ public:
                                      std::make_signed_t<U>, U>;
 
         return static_cast<R>(value);
+    }
+
+    constexpr auto& ref() noexcept {
+        return value;
     }
 
     template<size_t Width>
@@ -43,10 +47,32 @@ public:
         return static_cast<std::make_signed_t<uint_of<Width>>>(value);
     }
 
-    explicit constexpr integer(T value) noexcept
-        : value(value)
+    explicit constexpr integer(T _) noexcept
+        : value(_)
     {}
+
+    constexpr integer() noexcept = default;
 };
+
+template<typename T>
+constexpr bool operator==(integer<T> lhs, T rhs) {
+    return lhs.value == rhs;
+}
+
+template<typename T>
+constexpr bool operator==(T lhs, integer<T> rhs) {
+    return rhs.value == lhs;
+}
+
+template<typename T>
+constexpr bool operator<=>(integer<T> lhs, T rhs) {
+    return lhs.value <=> rhs;
+}
+
+template<typename T>
+constexpr bool operator<=>(T lhs, integer<T> rhs) {
+    return rhs.value <=> lhs;
+}
 
 using i8 = integer<int8_t>;
 using i16 = integer<int16_t>;

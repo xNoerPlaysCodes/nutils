@@ -58,6 +58,16 @@ using u16 = integer<uint16_t>;
 using u32 = integer<uint32_t>;
 using u64 = integer<uint64_t>;
 
+using i8w = int8_t;
+using i16w = int16_t;
+using i32w = int32_t;
+using i64w = int64_t;
+
+using u8w = uint8_t;
+using u16w = uint16_t;
+using u32w = uint32_t;
+using u64w = uint64_t;
+
 #else // Weak Types
 
 using i8 = int8_t;
